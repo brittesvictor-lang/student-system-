@@ -1,0 +1,65 @@
+{
+  "_observacao": "Senhas agora são guardadas como hash SHA-256, nunca em texto puro. Para gerar o hash de uma nova senha, use a função sha256() do script.js no console do navegador.",
+  "usuarios": [
+    {
+      "usuario": "admin",
+      "senhaHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+      "nome": "Administrador"
+    },
+    {
+      "usuario": "secretaria",
+      "senhaHash": "1f217694d597debda07df2ff5a96e53d4df367d8a4608063580f15f8a4457e7f",
+      "nome": "Secretaria Escolar"
+    }
+  ],
+  "alunos": [
+    {
+      "id": "a1",
+      "nome": "Maria Eduarda Silva",
+      "matricula": "2026001",
+      "cpf": "123.456.789-09",
+      "nascimento": "2009-03-14",
+      "serie": "1ª série EM",
+      "turma": "A",
+      "email": "maria.silva@escola.com",
+      "telefone": "(41) 99812-3344",
+      "responsavel": "João Pedro Silva (pai)"
+    },
+    {
+      "id": "a2",
+      "nome": "Lucas Fernandes Costa",
+      "matricula": "2026002",
+      "cpf": "987.654.321-00",
+      "nascimento": "2008-11-02",
+      "serie": "2ª série EM",
+      "turma": "B",
+      "email": "lucas.costa@escola.com",
+      "telefone": "(41) 99700-1122",
+      "responsavel": "Ana Costa (mãe)"
+    },
+    {
+      "id": "a3",
+      "nome": "Beatriz Almeida Rocha",
+      "matricula": "2026003",
+      "cpf": "111.444.777-35",
+      "nascimento": "2010-07-21",
+      "serie": "9º ano",
+      "turma": "A",
+      "email": "beatriz.rocha@escola.com",
+      "telefone": "(41) 99655-8090",
+      "responsavel": "Carlos Rocha (pai)"
+    },
+    {
+      "id": "a4",
+      "nome": "Gabriel Henrique Souza",
+      "matricula": "2026004",
+      "cpf": "529.982.247-25",
+      "nascimento": "2009-09-05",
+      "serie": "1ª série EM",
+      "turma": "A",
+      "email": "gabriel.souza@escola.com",
+      "telefone": "(41) 99511-7766",
+      "responsavel": "Patrícia Souza (mãe)"
+    }
+  ]
+}

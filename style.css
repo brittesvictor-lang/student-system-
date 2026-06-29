@@ -1,0 +1,609 @@
+/* =================================================================
+   ACADÊMICO · Sistema de Cadastro de Alunos
+   Folha de estilo organizada por seções:
+   1. Tokens de design (variáveis)
+   2. Reset e base
+   3. Fundo aurora (assinatura visual)
+   4. Componentes reutilizáveis (botões, campos, cards de vidro)
+   5. Tela de login
+   6. Navbar
+   7. Conteúdo (cabeçalho, toolbar, tabela)
+   8. Modais e confirmação
+   9. Toasts
+   10. Responsividade
+   11. Animações
+   ================================================================= */
+
+/* ============================ 1. TOKENS ========================= */
+:root {
+  /* Cores de base — tema escuro refinado */
+  --bg:            #0b0d12;
+  --bg-soft:       #0f131b;
+  --text:          #e7e9ee;
+  --text-muted:    #9aa0ad;
+  --text-faint:    #6b7280;
+
+  /* Superfícies de vidro */
+  --glass:         rgba(255, 255, 255, 0.045);
+  --glass-strong:  rgba(255, 255, 255, 0.07);
+  --border:        rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Acento (usado com parcimônia) */
+  --accent:        #6366f1;
+  --accent-2:      #8b5cf6;
+  --accent-3:      #22d3ee;
+  --gradient:      linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #22d3ee 100%);
+
+  /* Estados */
+  --success:       #34d399;
+  --danger:        #f87171;
+  --danger-soft:   rgba(248, 113, 113, 0.12);
+
+  /* Sombras discretas */
+  --shadow-sm:     0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:     0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg:     0 24px 64px rgba(0, 0, 0, 0.5);
+
+  /* Bordas arredondadas */
+  --radius-sm:     8px;
+  --radius:        14px;
+  --radius-lg:     20px;
+  --radius-pill:   999px;
+
+  /* Movimento */
+  --ease:          cubic-bezier(0.4, 0, 0.2, 1);
+  --speed:         0.22s;
+}
+
+/* ========================= 2. RESET / BASE ====================== */
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+[hidden] { display: none !important; }
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  color: var(--accent-3);
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+/* ===================== 3. FUNDO AURORA ========================== */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(120% 120% at 50% 0%, var(--bg-soft) 0%, var(--bg) 60%);
+}
+.aurora__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  animation: drift 18s var(--ease) infinite alternate;
+}
+.aurora__blob--1 { width: 480px; height: 480px; top: -140px; left: -80px;  background: #6366f1; }
+.aurora__blob--2 { width: 420px; height: 420px; top: 10%;    right: -100px; background: #8b5cf6; animation-delay: -6s; }
+.aurora__blob--3 { width: 380px; height: 380px; bottom: -160px; left: 35%;  background: #22d3ee; animation-delay: -12s; opacity: 0.35; }
+
+/* ==================== 4. COMPONENTES BASE ====================== */
+
+/* Card de vidro reutilizável */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Marca / logo */
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand__mark {
+  display: grid; place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.brand__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--speed) var(--ease),
+              background var(--speed) var(--ease),
+              border-color var(--speed) var(--ease),
+              box-shadow var(--speed) var(--ease),
+              opacity var(--speed) var(--ease);
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+.btn--primary {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.btn--primary:hover { box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.3); transform: translateY(-1px); }
+
+.btn--ghost {
+  background: var(--glass);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn--ghost:hover { background: var(--glass-strong); border-color: var(--border-strong); }
+
+.btn--danger {
+  background: var(--danger);
+  color: #2a0a0a;
+}
+.btn--danger:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+.btn--block { width: 100%; }
+.btn--icon { padding: 9px 14px; }
+.btn--icon-only { padding: 8px; border-radius: var(--radius-sm); }
+
+/* Campos de formulário */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.field__control { position: relative; display: flex; align-items: center; }
+.field__icon {
+  position: absolute; left: 14px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.field__input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: border-color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+/* Variante usada dentro do modal (com ícone à esquerda quando houver) */
+.field__control .field__input { padding-left: 42px; }
+.field__control .field__input:not(:placeholder-shown) { padding-left: 42px; }
+.field__input--bare { padding-left: 14px !important; }
+
+.field__input::placeholder { color: var(--text-faint); }
+.field__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+}
+.field__input.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+select.field__input { appearance: none; cursor: pointer; }
+input[type="date"].field__input { color-scheme: dark; }
+
+.field__toggle {
+  position: absolute; right: 8px;
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border: none; background: transparent;
+  color: var(--text-faint);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color var(--speed) var(--ease), background var(--speed) var(--ease);
+}
+.field__toggle:hover { color: var(--text); background: var(--glass-strong); }
+
+.field__error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  min-height: 1em;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease);
+}
+.field__error.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ======================== 5. LOGIN ============================ */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+.login__card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.5s var(--ease) both;
+}
+.login__header { margin-bottom: 26px; }
+.login__header .brand { margin-bottom: 22px; }
+.login__title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
+.login__subtitle { color: var(--text-muted); font-size: 0.92rem; margin-top: 4px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+
+.login__feedback {
+  font-size: 0.85rem;
+  color: var(--danger);
+  min-height: 1em;
+  margin-top: -4px;
+}
+.login__hint {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.login__hint span { color: var(--text-faint); }
+
+/* ======================== 6. NAVBAR =========================== */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  border-left: none; border-right: none; border-top: none;
+  border-radius: 0;
+}
+.navbar__user { display: flex; align-items: center; gap: 12px; }
+
+.user-chip {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px 6px 6px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.user-chip__name { font-size: 0.88rem; font-weight: 600; }
+
+.avatar {
+  display: grid; place-items: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ====================== 7. CONTEÚDO =========================== */
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+}
+.page-head__title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; }
+.page-head__subtitle { color: var(--text-muted); font-size: 0.92rem; margin-top: 4px; }
+.page-head__actions { display: flex; align-items: center; gap: 14px; }
+
+/* Contador de alunos */
+.counter {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+}
+.counter strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.counter__label { color: var(--text-muted); }
+.counter__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+}
+
+/* Toolbar de busca */
+.toolbar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+.search { position: relative; flex: 1; display: flex; align-items: center; }
+.search__icon { position: absolute; left: 14px; color: var(--text-faint); pointer-events: none; }
+.search__input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  padding: 8px 36px 8px 42px;
+}
+.search__input:focus { outline: none; }
+.search__input::placeholder { color: var(--text-faint); }
+.search__clear {
+  position: absolute; right: 8px;
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  border: none; background: transparent;
+  color: var(--text-faint);
+  border-radius: 7px; cursor: pointer;
+  transition: color var(--speed) var(--ease), background var(--speed) var(--ease);
+}
+.search__clear:hover { color: var(--text); background: var(--glass-strong); }
+.toolbar__count { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; padding-right: 6px; }
+
+/* Tabela / listagem */
+.table-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.table { width: 100%; border-collapse: collapse; }
+.table thead th {
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.18);
+}
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--speed) var(--ease);
+  animation: fade-in 0.3s var(--ease) both;
+}
+.table tbody tr:last-child { border-bottom: none; }
+.table tbody tr:hover { background: var(--glass); }
+.table td { padding: 14px 18px; font-size: 0.9rem; vertical-align: middle; }
+
+/* Célula do aluno (avatar + nome + e-mail) */
+.cell-aluno { display: flex; align-items: center; gap: 12px; }
+.cell-aluno__info { display: flex; flex-direction: column; min-width: 0; }
+.cell-aluno__nome { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell-aluno__sub { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Etiqueta de série/turma */
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px;
+  font-size: 0.78rem; font-weight: 600;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+/* Botões de ação na linha */
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.icon-btn {
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text-muted);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all var(--speed) var(--ease);
+}
+.icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--glass-strong); transform: translateY(-1px); }
+.icon-btn--danger:hover { color: var(--danger); border-color: rgba(248,113,113,0.4); background: var(--danger-soft); }
+.table__actions-col { text-align: right; }
+
+/* Estado vazio */
+.empty { padding: 64px 24px; text-align: center; }
+.empty__icon {
+  display: grid; place-items: center;
+  width: 60px; height: 60px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  color: var(--accent-3);
+}
+.empty__title { font-size: 1.1rem; font-weight: 700; }
+.empty__text { color: var(--text-muted); margin-top: 6px; font-size: 0.9rem; }
+
+/* ===================== 8. MODAIS ============================== */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  padding: 24px;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--speed) var(--ease), visibility var(--speed) var(--ease);
+}
+.modal.is-open { opacity: 1; visibility: visible; }
+.modal__overlay { position: absolute; inset: 0; background: rgba(3, 5, 10, 0.62); backdrop-filter: blur(4px); }
+
+.modal__dialog {
+  position: relative;
+  width: 100%; max-width: 680px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(14px) scale(0.98);
+  transition: transform var(--speed) var(--ease);
+}
+.modal.is-open .modal__dialog { transform: translateY(0) scale(1); }
+.modal__dialog--sm { max-width: 420px; }
+
+.modal__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.modal__title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+.modal__body { padding: 24px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field--full { grid-column: 1 / -1; }
+
+.modal__footer {
+  display: flex; justify-content: flex-end; gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Confirmação de exclusão */
+.confirm { padding: 30px 26px; text-align: center; }
+.confirm__icon {
+  display: grid; place-items: center;
+  width: 54px; height: 54px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.confirm__title { font-size: 1.2rem; font-weight: 700; }
+.confirm__text { color: var(--text-muted); font-size: 0.9rem; margin-top: 8px; }
+.confirm__text strong { color: var(--text); }
+.confirm__actions { display: flex; gap: 10px; justify-content: center; margin-top: 24px; }
+
+/* ======================== 9. TOASTS =========================== */
+.toasts {
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: calc(100vw - 48px);
+}
+.toast {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  min-width: 260px;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem; font-weight: 500;
+  animation: toast-in 0.32s var(--ease) both;
+}
+.toast.is-out { animation: toast-out 0.3s var(--ease) forwards; }
+.toast__icon { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; }
+.toast--success .toast__icon { color: var(--success); }
+.toast--error   .toast__icon { color: var(--danger); }
+.toast--info    .toast__icon { color: var(--accent-3); }
+
+/* ==================== 10. RESPONSIVIDADE ====================== */
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+
+  /* Tabela vira lista de cards no mobile */
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tbody tr {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 12px;
+    background: var(--glass);
+  }
+  .table td { padding: 6px 0; border: none; display: flex; justify-content: space-between; gap: 12px; }
+  .table td::before {
+    content: attr(data-rotulo);
+    font-size: 0.74rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-faint);
+  }
+  .table td.cell-aluno-td::before { display: none; }
+  .cell-aluno { width: 100%; }
+  .row-actions { justify-content: flex-start; }
+  .table__actions-col, td.row-actions-td { justify-content: flex-end; }
+
+  .page-head__actions { width: 100%; justify-content: space-between; }
+  .navbar { padding: 12px 16px; }
+  .user-chip__name { display: none; }
+  .content { padding: 24px 14px 48px; }
+}
+
+@media (max-width: 420px) {
+  .login__card { padding: 26px 22px; }
+  .btn span { font-size: 0.85rem; }
+}
+
+/* ====================== 11. ANIMAÇÕES ========================= */
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.12); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(30px); }
+}
+
+/* Acessibilidade: respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--accent-3);
+  outline-offset: 2px;
+}

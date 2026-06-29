@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Content Security Policy: restringe de onde scripts, estilos e conexões
+       podem vir, reduzindo o risco de injeção de código (XSS). Tem efeito
+       pleno quando servido por HTTP (Live Server / python -m http.server). -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src https://fonts.gstatic.com;
+    img-src 'self' data:;
+    connect-src 'self';
+    base-uri 'self';
+    form-action 'self';
+    object-src 'none';
+    frame-ancestors 'none';
+  " />
+
+  <meta name="description" content="Sistema de cadastro de alunos — protótipo escolar com visual de software comercial." />
+  <title>Acadêmico · Sistema de Cadastro de Alunos</title>
+
+  <!-- Tipografia: Inter para a interface, JetBrains Mono para dados numéricos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Fundo decorativo: aurora em gradiente (assinatura visual) -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--1"></span>
+    <span class="aurora__blob aurora__blob--2"></span>
+    <span class="aurora__blob aurora__blob--3"></span>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- TELA DE LOGIN                                                  -->
+  <!-- ============================================================= -->
+  <main id="tela-login" class="login" aria-labelledby="login-titulo">
+    <section class="login__card glass">
+      <header class="login__header">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <!-- Ícone SVG: chapéu de formatura -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+              <path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" />
+            </svg>
+          </span>
+          <span class="brand__name">Acadêmico</span>
+        </div>
+        <h1 id="login-titulo" class="login__title">Bem-vindo de volta</h1>
+        <p class="login__subtitle">Entre para gerenciar o cadastro de alunos.</p>
+      </header>
+
+      <!-- novalidate: a validação é feita em JavaScript -->
+      <form id="form-login" class="form" novalidate>
+        <div class="field">
+          <label class="field__label" for="login-usuario">Usuário</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input id="login-usuario" name="usuario" type="text" class="field__input" placeholder="admin" autocomplete="username" />
+          </div>
+          <small class="field__error" data-erro-de="login-usuario"></small>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="login-senha">Senha</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input id="login-senha" name="senha" type="password" class="field__input" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="field__toggle" id="btn-ver-senha" aria-label="Mostrar senha">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <small class="field__error" data-erro-de="login-senha"></small>
+        </div>
+
+        <p class="login__feedback" id="login-feedback" role="alert"></p>
+
+        <button type="submit" class="btn btn--primary btn--block">
+          Entrar
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </form>
+
+      <footer class="login__hint">
+        <span>Dica de acesso:</span> usuário <code>admin</code> · senha <code>admin123</code>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- APLICAÇÃO (visível após o login)                              -->
+  <!-- ============================================================= -->
+  <div id="app" class="app" hidden>
+    <!-- Navbar moderna -->
+    <header class="navbar glass">
+      <div class="navbar__brand brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+            <path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" />
+          </svg>
+        </span>
+        <span class="brand__name">Acadêmico</span>
+      </div>
+
+      <div class="navbar__user">
+        <div class="user-chip">
+          <span class="avatar" id="navbar-avatar" aria-hidden="true">A</span>
+          <span class="user-chip__name" id="navbar-nome">Administrador</span>
+        </div>
+        <button class="btn btn--ghost btn--icon" id="btn-sair" aria-label="Sair">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="M16 17l5-5-5-5M21 12H9" />
+          </svg>
+          <span>Sair</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Cabeçalho da página: título + contador + ação principal -->
+      <section class="page-head">
+        <div class="page-head__text">
+          <h1 class="page-head__title">Alunos</h1>
+          <p class="page-head__subtitle">Cadastre, edite e acompanhe os alunos da escola.</p>
+        </div>
+        <div class="page-head__actions">
+          <span class="counter" title="Total de alunos cadastrados">
+            <span class="counter__dot" aria-hidden="true"></span>
+            <strong id="contador-alunos">0</strong>
+            <span class="counter__label">alunos</span>
+          </span>
+          <button class="btn btn--primary" id="btn-novo-aluno">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Novo aluno
+          </button>
+        </div>
+      </section>
+
+      <!-- Barra de pesquisa em tempo real -->
+      <section class="toolbar glass">
+        <div class="search">
+          <svg class="search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="campo-busca" type="search" class="search__input" placeholder="Buscar por nome, matrícula, CPF, turma…" autocomplete="off" />
+          <button class="search__clear" id="btn-limpar-busca" type="button" aria-label="Limpar busca" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <span class="toolbar__count" id="resultado-busca"></span>
+      </section>
+
+      <!-- Listagem dos alunos -->
+      <section class="table-wrap glass" aria-label="Lista de alunos">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Aluno</th>
+              <th scope="col">Matrícula</th>
+              <th scope="col">CPF</th>
+              <th scope="col">Série / Turma</th>
+              <th scope="col">Contato</th>
+              <th scope="col" class="table__actions-col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-alunos"><!-- preenchido via JavaScript --></tbody>
+        </table>
+
+        <!-- Estado vazio -->
+        <div class="empty" id="estado-vazio" hidden>
+          <div class="empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M9 13h6M9 17h4" />
+            </svg>
+          </div>
+          <h2 class="empty__title">Nenhum aluno por aqui</h2>
+          <p class="empty__text" id="estado-vazio-texto">Comece cadastrando o primeiro aluno da escola.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- MODAL: Cadastro / Edição de aluno                             -->
+  <!-- ============================================================= -->
+  <div class="modal" id="modal-aluno" aria-hidden="true">
+    <div class="modal__overlay" data-fechar-modal></div>
+    <div class="modal__dialog glass" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <header class="modal__header">
+        <h2 id="modal-titulo" class="modal__title">Novo aluno</h2>
+        <button class="btn btn--ghost btn--icon-only" data-fechar-modal aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <form id="form-aluno" class="form modal__body" novalidate>
+        <!-- guarda o id do aluno em edição; vazio = novo cadastro -->
+        <input type="hidden" id="aluno-id" />
+
+        <div class="grid">
+          <div class="field field--full">
+            <label class="field__label" for="aluno-nome">Nome completo</label>
+            <input id="aluno-nome" type="text" class="field__input field__input--bare" placeholder="Ex.: Maria Eduarda Silva" />
+            <small class="field__error" data-erro-de="aluno-nome"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-matricula">Matrícula</label>
+            <input id="aluno-matricula" type="text" class="field__input field__input--bare mono" placeholder="2026001" inputmode="numeric" />
+            <small class="field__error" data-erro-de="aluno-matricula"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-cpf">CPF</label>
+            <input id="aluno-cpf" type="text" class="field__input field__input--bare mono" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" />
+            <small class="field__error" data-erro-de="aluno-cpf"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-nascimento">Data de nascimento</label>
+            <input id="aluno-nascimento" type="date" class="field__input field__input--bare" />
+            <small class="field__error" data-erro-de="aluno-nascimento"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-serie">Série</label>
+            <select id="aluno-serie" class="field__input field__input--bare">
+              <option value="">Selecione…</option>
+              <option>1º ano</option>
+              <option>2º ano</option>
+              <option>3º ano</option>
+              <option>4º ano</option>
+              <option>5º ano</option>
+              <option>6º ano</option>
+              <option>7º ano</option>
+              <option>8º ano</option>
+              <option>9º ano</option>
+              <option>1ª série EM</option>
+              <option>2ª série EM</option>
+              <option>3ª série EM</option>
+            </select>
+            <small class="field__error" data-erro-de="aluno-serie"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-turma">Turma</label>
+            <input id="aluno-turma" type="text" class="field__input field__input--bare" placeholder="Ex.: A" maxlength="3" />
+            <small class="field__error" data-erro-de="aluno-turma"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-email">E-mail</label>
+            <input id="aluno-email" type="email" class="field__input field__input--bare" placeholder="aluno@escola.com" autocomplete="off" />
+            <small class="field__error" data-erro-de="aluno-email"></small>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="aluno-telefone">Telefone</label>
+            <input id="aluno-telefone" type="text" class="field__input field__input--bare mono" placeholder="(41) 99999-9999" inputmode="numeric" maxlength="15" />
+            <small class="field__error" data-erro-de="aluno-telefone"></small>
+          </div>
+
+          <div class="field field--full">
+            <label class="field__label" for="aluno-responsavel">Responsável</label>
+            <input id="aluno-responsavel" type="text" class="field__input field__input--bare" placeholder="Ex.: João Pedro Silva (pai)" />
+            <small class="field__error" data-erro-de="aluno-responsavel"></small>
+          </div>
+        </div>
+
+        <footer class="modal__footer">
+          <button type="button" class="btn btn--ghost" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="btn btn--primary" id="btn-salvar">Salvar aluno</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- MODAL: Confirmação de exclusão                                -->
+  <!-- ============================================================= -->
+  <div class="modal" id="modal-excluir" aria-hidden="true">
+    <div class="modal__overlay" data-fechar-confirm></div>
+    <div class="modal__dialog modal__dialog--sm glass" role="alertdialog" aria-modal="true" aria-labelledby="excluir-titulo">
+      <div class="confirm">
+        <div class="confirm__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <path d="M10 11v6M14 11v6" />
+          </svg>
+        </div>
+        <h2 id="excluir-titulo" class="confirm__title">Excluir aluno?</h2>
+        <p class="confirm__text">
+          Você está prestes a excluir <strong id="excluir-nome">este aluno</strong>.
+          Esta ação não pode ser desfeita.
+        </p>
+        <div class="confirm__actions">
+          <button class="btn btn--ghost" data-fechar-confirm>Cancelar</button>
+          <button class="btn btn--danger" id="btn-confirmar-exclusao">Sim, excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área de notificações (toasts) -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
